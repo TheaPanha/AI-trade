@@ -18,3 +18,10 @@ $('analyze').addEventListener('click',async()=>{
 });
 $('paper').addEventListener('click',()=>{const c=Number($('capital').value),risk=Number($('risk').value);if(c<=0||risk<.1||risk>2){alert('សូមបញ្ចូលទុនវិជ្ជមាន និងហានិភ័យ 0.1%–2%。');return;}const max=c*risk/100;$('paperout').innerHTML=`ទុនសាកល្បង: <b>$${c.toFixed(2)}</b><br>ហានិភ័យសាកល្បង: <b>${risk}%</b><br>ចំនួនខាតដែលបានកំណត់ក្នុងគំរូ: <b>$${max.toFixed(2)}</b>`;});
 loadQuote();
+
+// Manual Exness MT5 read-only snapshot; no broker connection or credentials.
+$('saveExness').addEventListener('click',()=>{
+ const b=Number($('exBalance').value),e=Number($('exEquity').value),m=Number($('exMargin').value),n=Number($('exPositions').value);
+ if($('exBalance').value===''||$('exEquity').value===''||$('exMargin').value===''||$('exPositions').value===''||![b,e,m,n].every(Number.isFinite)||b<0||e<0||m<0||n<0||!Number.isInteger(n)){alert('សូមបញ្ចូល Balance, Equity, Free Margin និងចំនួន Positions ឱ្យបានត្រឹមត្រូវ។');return;}
+ const pl=e-b; $('showBalance').textContent='$'+b.toFixed(2);$('showEquity').textContent='$'+e.toFixed(2);$('showMargin').textContent='$'+m.toFixed(2);$('showPL').textContent=(pl>=0?'+':'−')+'$'+Math.abs(pl).toFixed(2);$('showPL').style.color=pl>=0?'#39c98a':'#ff7272';$('exStatus').textContent='បានបង្ហាញទិន្នន័យដែលអ្នកបញ្ចូលដោយដៃ · Positions: '+n+($('exNotes').value?' · '+$('exNotes').value:'')+' · មិនមែន Live Sync។';
+});
